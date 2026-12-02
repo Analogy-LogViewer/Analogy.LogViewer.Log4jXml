@@ -28,8 +28,7 @@ namespace Analogy.LogViewer.Log4jXml.IAnalogy
         {
             _logReaderFactory = new LogReaderFactory();
         }
-        public override async Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, CancellationToken token,
-            ILogMessageCreatedHandler messagesHandler)
+        public override async Task<IEnumerable<IAnalogyLogMessage>> Process(string fileName, ILogMessageCreatedHandler messagesHandler, CancellationToken token)
         {
             List<IAnalogyLogMessage> messages = new List<IAnalogyLogMessage>();
             void FileReceiverNewMessages(object sender, IReadOnlyCollection<Logazmic.Core.Log.LogMessage> e)
